@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sakura Restaurant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="header-content">
+      <h1>🌸 Sakura Restaurant</h1>
+      <p>Culinária japonesa autêntica</p>
+    </div>
+  </header>
+
+  <!-- NAVEGAÇÃO -->
+  <nav>
+    <button class="nav-btn active" onclick="mostrarAba('cardapio')">🍣 Cardápio</button>
+    <button class="nav-btn" onclick="mostrarAba('pedidos')">📋 Pedidos</button>
+    <button class="nav-btn" onclick="mostrarAba('admin')">⚙️ Admin</button>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main>
+
+    <!-- ABA CARDÁPIO -->
+    <section id="aba-cardapio" class="aba ativa">
+      <div class="aba-header">
+        <h2>Nosso Cardápio</h2>
+        <div class="filtros">
+          <button class="filtro-btn ativo" onclick="filtrarCategoria('')">Todos</button>
+          <button class="filtro-btn" onclick="filtrarCategoria('Sushi')">Sushi</button>
+          <button class="filtro-btn" onclick="filtrarCategoria('Temaki')">Temaki</button>
+          <button class="filtro-btn" onclick="filtrarCategoria('Sashimi')">Sashimi</button>
+          <button class="filtro-btn" onclick="filtrarCategoria('Sobremesa')">Sobremesa</button>
+          <button class="filtro-btn" onclick="filtrarCategoria('Bebida')">Bebida</button>
+        </div>
+      </div>
+      <div id="lista-pratos" class="cards-grid">
+        <p class="carregando">Carregando cardápio...</p>
+      </div>
+    </section>
+
+    <!-- ABA PEDIDOS -->
+    <section id="aba-pedidos" class="aba">
+      <div class="aba-header">
+        <h2>Pedidos Realizados</h2>
+        <button class="btn-atualizar" onclick="carregarPedidos()">🔄 Atualizar</button>
+      </div>
+      <div id="lista-pedidos">
+        <p class="carregando">Carregando pedidos...</p>
+      </div>
+    </section>
+
+    <!-- ABA ADMIN -->
+    <section id="aba-admin" class="aba">
+      <div class="aba-header">
+        <h2>Administração</h2>
+      </div>
+
+      <!-- FORMULÁRIO DE CADASTRO -->
+      <div class="admin-card">
+        <h3>➕ Cadastrar Novo Prato</h3>
+        <div class="formulario">
+          <input type="text" id="nome" placeholder="Nome do prato *" />
+          <input type="text" id="descricao" placeholder="Descrição" />
+          <input type="number" id="preco" placeholder="Preço (ex: 32.90) *" step="0.01" />
+          <select id="categoria">
+            <option value="">Selecione a categoria *</option>
+            <option value="Sushi">Sushi</option>
+            <option value="Temaki">Temaki</option>
+            <option value="Sashimi">Sashimi</option>
+            <option value="Sobremesa">Sobremesa</option>
+            <option value="Bebida">Bebida</option>
+          </select>
+          <label class="checkbox-label">
+            <input type="checkbox" id="disponivel" checked />
+            Disponível no cardápio
+          </label>
+          <button class="btn-cadastrar" onclick="cadastrarPrato()">Cadastrar Prato</button>
+        </div>
+        <div id="msg-cadastro" class="mensagem"></div>
+      </div>
+
+      <!-- LISTA PARA GERENCIAR -->
+      <div class="admin-card">
+        <h3>🗂️ Gerenciar Pratos</h3>
+        <div id="lista-admin" class="lista-admin">
+          <p class="carregando">Carregando pratos...</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE PEDIDO -->
+  <div id="modal-pedido" class="modal oculto">
+    <div class="modal-conteudo">
+      <button class="modal-fechar" onclick="fecharModal()">✕</button>
+      <h3 id="modal-titulo">Fazer Pedido</h3>
+      <p id="modal-descricao"></p>
+      <p id="modal-preco" class="modal-preco"></p>
+      <div class="formulario">
+        <input type="number" id="quantidade" value="1" min="1" placeholder="Quantidade" />
+        <input type="text" id="observacao" placeholder="Observação (ex: sem wasabi)" />
+        <button class="btn-cadastrar" onclick="confirmarPedido()">Confirmar Pedido</button>
+      </div>
+      <div id="msg-pedido" class="mensagem"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
